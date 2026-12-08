@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Courses</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container">
+    <h1>Courses</h1>
+
+    <table>
+        <tr><th>Code</th><th>Title</th><th>Department</th></tr>
+        <tr th:each="c : ${courses}">
+            <td th:text="${c.code}">CS101</td>
+            <td th:text="${c.title}">Title</td>
+            <td th:text="${c.department}">Dept</td>
+        </tr>
+    </table>
+
+    <!-- ROLE-BASED UI: only ADMIN sees this form -->
+    <div class="panel" sec:authorize="hasRole('ADMIN')">
+        <h3>Add a new course</h3>
+        <form th:action="@{/courses/add}" method="post">
+            <label>Code</label>       <input type="text" name="code" required>
+            <label>Title</label>      <input type="text" name="title" required>
+            <label>Department</label> <input type="text" name="department" required>
+            <button type="submit">Add Course</button>
+        </form>
+    </div>
+
+    <p class="small" sec:authorize="hasAnyRole('FACULTY','STUDENT')">
+        Only administrators can add courses.
+    </p>
+</main>
+</body>
+</html>

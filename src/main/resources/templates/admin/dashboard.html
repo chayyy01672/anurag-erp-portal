@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<main class="container">
+    <h1>Admin Dashboard</h1>
+    <p>Welcome, <b sec:authentication="name">admin</b></p>
+
+    <div class="cards">
+        <div class="card"><h3 th:text="${totalUsers}">0</h3><p>Total Users</p></div>
+        <div class="card"><h3 th:text="${totalCourses}">0</h3><p>Total Courses</p></div>
+        <div class="card"><h3 th:text="${sessionMinutes} + ' min'">15 min</h3>
+            <p>Session timeout</p></div>
+    </div>
+
+    <h2>All Users</h2>
+    <table>
+        <tr><th>ID</th><th>Username</th><th>Full Name</th><th>Role</th></tr>
+        <tr th:each="u : ${users}">
+            <td th:text="${u.id}">1</td>
+            <td th:text="${u.username}">admin</td>
+            <td th:text="${u.fullName}">Name</td>
+            <td th:text="${u.role}">ADMIN</td>
+        </tr>
+    </table>
+    <p class="small">Your session ID (first 8 chars):
+        <code th:text="${sessionShortId}">abcd1234...</code></p>
+<section style="margin-top:28px;"><h3>Today's Administrative Schedule & Action Items</h3><table><thead><tr><th>Time</th><th>Task / Agenda</th><th>Department</th><th>Status</th></tr></thead><tbody><tr><td>09:30 AM</td><td>Approve Mid-Semester Exam Timetable & Hall Tickets</td><td>Examination Cell</td><td><span class="badge">Completed</span></td></tr><tr><td>11:15 AM</td><td>Review External Lab Project Evaluations (ByteXL Nimbus)</td><td>CSE & ECE</td><td><span class="badge">In Progress</span></td></tr><tr><td>02:30 PM</td><td>Faculty Workload & Course Allocation Audit</td><td>Dean Academics</td><td><span class="badge">Scheduled</span></td></tr></tbody></table></section></main>
+</body>
+</html>

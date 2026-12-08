@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Anurag University</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login-body">
+<div class="login-card">
+    <div style="text-align:center;margin-bottom:12px;"><img src="/images/au-logo.svg" alt="Anurag University" style="max-width:250px;height:auto;"></div><h2>Academic ERP Portal</h2>
+    <p class="sub">Please sign in to continue</p>
+
+    <div class="alert error" th:if="${param.error}">
+        Invalid username or password.
+    </div>
+    <div class="alert success" th:if="${param.logout}">
+        You have been logged out successfully.
+    </div>
+
+    <form th:action="@{/login}" method="post">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" required autofocus>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p class="hint">Demo: admin / admin123 | faculty1 / faculty123 | student1 / student123</p>
+</div>
+</body>
+</html>

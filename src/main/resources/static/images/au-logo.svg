@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 95" width="260" height="58">
+  <path d="M12 12 H36 V17 C31 18 29 21 29 28 V48 L20 63 V28 C20 21 18 18 12 17 Z" fill="#b91c22"/>
+  <path d="M35 72 C42 82 54 86 67 83 C81 80 88 68 88 51 V26 C88 19 90 17 95 16 V12 H73 V16 C78 17 80 19 80 26 V51 C80 65 73 74 61 75 C52 76 46 72 41 64 Z" fill="#b91c22"/>
+  <path d="M44 12 H55 L86 84 H92 V88 H68 V84 H73 L66 67 H34 L26 84 H32 V88 H10 V84 H16 L46 21 L42 15 Z M49 27 L37 58 H62 Z" fill="#1e325c"/>
+  <text x="114" y="54" font-family="'Segoe UI', 'Arial Black', Impact, sans-serif" font-weight="900" font-size="50" letter-spacing="1.5" fill="#1e325c">ANURAG</text>
+  <text x="116" y="86" font-family="'Segoe UI', Arial, sans-serif" font-weight="700" font-size="25" letter-spacing="10.2" fill="#1e325c">UNIVERSITY</text>
+</svg>

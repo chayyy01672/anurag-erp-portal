@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="navbar" class="navbar">
+    <div>
+        <span class="brand" style="display:inline-flex;align-items:center;background:#fff;padding:4px 12px;border-radius:8px;border-right:none;"><img src="/images/au-logo.svg" alt="Anurag University" style="height:34px;width:auto;"></span>
+
+        <!-- visible to every logged-in user -->
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/courses}">Courses</a>
+
+        <!-- Role-based menu items -->
+        <a sec:authorize="hasRole('ADMIN')" th:href="@{/admin/dashboard}">Admin Panel</a>
+        <a sec:authorize="hasRole('FACULTY')" th:href="@{/faculty/dashboard}">My Classes</a>
+        <a sec:authorize="hasRole('STUDENT')" th:href="@{/student/dashboard}">My Learning</a>
+    </div>
+    <div>
+        <span sec:authentication="name">username</span>
+        <span class="badge" sec:authentication="principal.authorities">ROLE</span>
+        <form th:action="@{/logout}" method="post" style="display:inline">
+            <button type="submit">Logout</button>
+        </form>
+    </div>
+</nav>
+</body>
+</html>
